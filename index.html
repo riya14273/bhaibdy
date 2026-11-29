@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Dearest Brother! 👑🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <!-- Floating Elements Background Container -->
+  <div id="ambient-particles" class="ambient-particles"></div>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Sticky Music Floating Controller -->
+  <div class="music-pill" id="musicPill">
+    <div class="music-disc" id="musicDisc">🎵</div>
+    <div class="music-info">
+      <span class="music-title" id="musicTrackName">Khushiyo Ka Uphaar (Birthday Song) 🎶</span>
+      <span class="music-status" id="musicStatus">Auto-Connecting...</span>
+    </div>
+    <div class="music-actions">
+      <!-- Song Switcher Dropdown -->
+      <select id="songSelector" class="song-select-dropdown" title="Choose Birthday Song">
+        <option value="mp3_song" selected>🎁 Khushiyo Ka Uphaar (Birthday Special Song)</option>
+        <option value="song1">🎵 Royal Melodic Chimes</option>
+        <option value="song2">🎸 Celebration Acoustic Tune</option>
+        <option value="song3">🌟 Upbeat Party Birthday</option>
+        <option value="song4">🎹 Emotional Piano Tribute</option>
+        <option value="song_wav">🎤 Classic Vocal Melody</option>
+      </select>
+      <button class="btn-music-icon" id="playPauseBtn" title="Play/Pause">▶</button>
+      <label class="btn-music-icon upload-btn" title="Upload custom song from phone/laptop">
+        📂
+        <input type="file" id="customAudioInput" accept="audio/*" style="display: none;" />
+      </label>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.9" title="Volume" class="vol-slider" />
+    </div>
+  </div>
+
+  <!-- Audio Element with Auto Connect and Preload -->
+  <audio id="bgMusic" loop preload="auto" src="audio/happy-birthday.mp3" autoplay></audio>
+
+  <!-- ==================== 1. HERO / WELCOME SECTION ==================== -->
+  <header class="section hero-section" id="hero">
+    <div class="hero-glow-circle"></div>
+    <div class="hero-badge">✨ A Royal Celebration For A Real King ✨</div>
+    <h1 class="main-title">
+      Happy Birthday, <br/>
+      <span class="gold-gradient-text shimmer-effect">Bhaiya / Brother! 🎉</span>
+    </h1>
+    <p class="hero-subtitle">
+      To the coolest brother, my lifelong bodyguard, secret keeper, and ultimate inspiration!
+    </p>
+
+    <!-- Main Picture Spotlight Feature -->
+    <div class="hero-photo-showcase">
+      <div class="gold-frame-outer">
+        <div class="gold-frame-inner">
+          <img src="images/brother.jpg" alt="My Handsome Brother" class="hero-brother-img" id="heroMainImg" />
+          <div class="img-badge-glow">👑 The Birthday King</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Interactive Hero Buttons -->
+    <div class="hero-cta-group">
+      <a href="#celebration" class="btn-royal pulse-btn">
+        <span class="btn-icon">🎁</span> Open Your Surprise
+      </a>
+      <a href="#memories" class="btn-glass">
+        <span class="btn-icon">📸</span> View Memories
+      </a>
+      <button id="tapConfettiBtn" class="btn-glass gold-border">
+        <span>✨ Shower Love & Blessings</span>
+      </button>
+    </div>
+
+    <!-- Live Birthday Counter / Joy Meter -->
+    <div class="counter-box">
+      <div class="counter-label">🌟 CELEBRATING YEARS OF AWESOMENESS 🌟</div>
+      <div class="timer-grid">
+        <div class="timer-item"><span id="daysCount">365</span><small>Days of Pride</small></div>
+        <div class="timer-item"><span id="hoursCount">24</span><small>Hours of Joy</small></div>
+        <div class="timer-item"><span id="minsCount">60</span><small>Minutes Fun</small></div>
+        <div class="timer-item"><span id="secsCount">00</span><small>Seconds Magic</small></div>
+      </div>
+    </div>
+
+    <div class="scroll-down-indicator">
+      <span>Scroll for magical moments</span>
+      <div class="arrow-bounce">↓</div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. SPECIAL EMOTIONAL MESSAGE SECTION ==================== -->
+  <section class="section message-section" id="message">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Straight From The Heart</span>
+        <h2 class="section-title">A Heartfelt Note For You ❤️</h2>
+      </div>
+
+      <div class="royal-letter-card">
+        <div class="letter-stamp">💌 FOR BHAI</div>
+        <div class="letter-content">
+          <h3 class="letter-salutation">Dear Brother ❤️,</h3>
+          <p class="letter-body">
+            You are not just my brother, you are my biggest supporter, my best friend, and one of the most special people in my life. Thank you for always being there through every storm and every celebration. Your strength inspires me, your care shields me, and your laughter makes everything brighter.
+          </p>
+          <p class="letter-body font-italic">
+            "May your life be filled with infinite happiness, huge success, abundant good health, genuine love, and endless blessings. You deserve every magnificent thing this universe has to offer!"
+          </p>
+          <div class="letter-highlight">
+            ✨ Happy Birthday! 🎂 You are irreplaceable. ✨
+          </div>
+          <div class="letter-footer">
+            <span>With endless love & respect,</span>
+            <span class="signature-name">Your Proud Sister ❤️</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MEMORIES GALLERY & SLIDESHOW ==================== -->
+  <section class="section gallery-section" id="memories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Cherished Moments</span>
+        <h2 class="section-title">Our Beautiful Memories ❤️</h2>
+        <p class="section-desc">Every picture captures a story of bonding, swag, smiles, and unconditional brotherhood.</p>
+      </div>
+
+      <!-- Add Photo / Custom Upload Banner -->
+      <div class="gallery-controls-card">
+        <div class="gallery-upload-wrapper">
+          <label class="btn-custom-upload" for="galleryPhotoInput">
+            ➕ Add More Photos of Bhaiya
+            <input type="file" id="galleryPhotoInput" accept="image/*" multiple style="display: none;" />
+          </label>
+          <span class="upload-note">Click to add family & sibling photos instantly to this gallery!</span>
+        </div>
+        <button id="startSlideshowBtn" class="btn-slideshow">
+          ▶ Start Fullscreen Slideshow
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="memories-grid" id="memoriesGrid">
+        <!-- Main uploaded photo showcase card -->
+        <div class="memory-card featured" onclick="openLightbox('images/brother.jpg', 'The Style Icon & Ultimate Hero')">
+          <div class="card-glass-wrapper">
+            <img src="images/brother.jpg" alt="Brother Celebration Shoot" class="mem-img" />
+            <div class="card-overlay">
+              <span class="mem-tag">🔥 Royal Swag</span>
+              <h4>The One & Only Champion</h4>
+              <p>Pure confidence, style, and brotherhood in a single frame!</p>
+              <span class="zoom-hint">🔍 Tap to expand</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cutout / Special Zoom Frame 1 -->
+        <div class="memory-card" onclick="openLightbox('images/brother.jpg', 'Unstoppable Energy & Warmth')">
+          <div class="card-glass-wrapper zoom-focus-top">
+            <img src="images/brother.jpg" alt="Bhai's Smiles" class="mem-img cropped-img-1" />
+            <div class="card-overlay">
+              <span class="mem-tag">👑 King Mindset</span>
+              <h4>Always Leading The Way</h4>
+              <p>My constant mentor and guide in every step of life.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cutout / Special Zoom Frame 2 -->
+        <div class="memory-card" onclick="openLightbox('images/brother.jpg', 'Classic Cool Vibes')">
+          <div class="card-glass-wrapper zoom-focus-mid">
+            <img src="images/brother.jpg" alt="Swag Vibes" class="mem-img cropped-img-2" />
+            <div class="card-overlay">
+              <span class="mem-tag">😎 Forever Cool</span>
+              <h4>Brotherhood Goals</h4>
+              <p>No matter how tall you stand, you always keep us grounded.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cutout / Special Zoom Frame 3 -->
+        <div class="memory-card" onclick="openLightbox('images/brother.jpg', 'Pure Happiness & Blessing')">
+          <div class="card-glass-wrapper zoom-focus-bottom">
+            <img src="images/brother.jpg" alt="Joyful Bhai" class="mem-img cropped-img-3" />
+            <div class="card-overlay">
+              <span class="mem-tag">💖 Precious Bond</span>
+              <h4>Unconditional Love</h4>
+              <p>Having a brother like you is the greatest gift of life.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox(event)">
+    <span class="close-lb" onclick="closeLightbox()">&times;</span>
+    <div class="lb-content-wrap">
+      <img id="lightboxImg" src="" alt="Enlarged Memory" />
+      <div id="lightboxCaption" class="lb-caption"></div>
+    </div>
+  </div>
+
+  <!-- Slideshow Modal -->
+  <div id="slideshowModal" class="slideshow-modal">
+    <button class="close-slideshow" id="closeSlideshowBtn">&times;</button>
+    <div class="slideshow-container">
+      <img id="slideshowImg" src="" alt="Slideshow Memory" />
+      <div class="slideshow-meta">
+        <h3 id="slideshowCaption">Memories</h3>
+        <span id="slideshowCounter">1 / 1</span>
+      </div>
+    </div>
+    <button class="slide-nav prev" id="prevSlideBtn">&#10094;</button>
+    <button class="slide-nav next" id="nextSlideBtn">&#10095;</button>
+  </div>
+
+  <!-- ==================== 4. BIRTHDAY CAKE & CELEBRATION SECTION ==================== -->
+  <section class="section cake-celebration-section" id="celebration">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Celebration</span>
+        <h2 class="section-title">Blow The Candles & Cut The Cake! 🎂</h2>
+        <p class="section-desc">Make a wish from your heart, tap the candles to blow them out, and press celebrate!</p>
+      </div>
+
+      <div class="interactive-stage">
+        <!-- Interactive 3D/CSS Layered Cake -->
+        <div class="cake-assembly">
+          <!-- Candles Layer -->
+          <div class="candles-row" id="candlesRow">
+            <div class="candle c1 active" onclick="blowSingleCandle(this)">
+              <div class="flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle c2 active" onclick="blowSingleCandle(this)">
+              <div class="flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle c3 active" onclick="blowSingleCandle(this)">
+              <div class="flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle c4 active" onclick="blowSingleCandle(this)">
+              <div class="flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="candle c5 active" onclick="blowSingleCandle(this)">
+              <div class="flame"></div>
+              <div class="candle-stick"></div>
+            </div>
+          </div>
+
+          <!-- Cake Layers -->
+          <div class="cake-tier tier-top">
+            <div class="frosting-drip"></div>
+            <span class="cake-text">Happy B'day</span>
+          </div>
+          <div class="cake-tier tier-middle">
+            <div class="frosting-drip"></div>
+            <span class="cake-stars">✨ 🌟 👑 🌟 ✨</span>
+          </div>
+          <div class="cake-tier tier-bottom">
+            <div class="frosting-drip"></div>
+            <span class="cake-gold-ribbon">Best Brother Ever</span>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="cake-status-badge" id="cakeStatus">
+          🕯️ Candles are lit! Tap them to blow out, or click the button below!
+        </div>
+
+        <div class="celebration-action-buttons">
+          <button class="btn-royal" id="blowAllCandlesBtn">
+            🌬️ Blow All Candles
+          </button>
+          <button class="btn-royal gold-sparkle-btn" id="cutCakeBtn">
+            🎉 Celebrate & Blast Confetti!
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. KHUB SARI WISHES (VIBRANT WISHES CAROUSEL & CARDS) ==================== -->
+  <section class="section wishes-section" id="wishes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Loads of Blessings & Duaen</span>
+        <h2 class="section-title">Khub Sari Wishes For My Bhai 💖</h2>
+        <p class="section-desc">Every prayer, every wish, crafted with endless love just for you.</p>
+      </div>
+
+      <div class="wishes-grid">
+        <div class="wish-card gold-border-card">
+          <div class="wish-icon">🚀</div>
+          <h3>Success & Heights</h3>
+          <p>May every milestone you dream of be reached with flying colors. May this year take your career, ambitions, and dreams to glorious new summits!</p>
+        </div>
+
+        <div class="wish-card gold-border-card">
+          <div class="wish-icon">💪</div>
+          <h3>Strength & Health</h3>
+          <p>Wishing you rock-solid health, vibrant vitality, peace of mind, and unstoppable energy every single day of your life!</p>
+        </div>
+
+        <div class="wish-card gold-border-card">
+          <div class="wish-icon">🌟</div>
+          <h3>Laughter & Joy</h3>
+          <p>May that handsome, charming smile never fade away. May your days be filled with jokes, travels, fun, and unending happiness!</p>
+        </div>
+
+        <div class="wish-card gold-border-card">
+          <div class="wish-icon">🛡️</div>
+          <h3>My Lifelong Hero</h3>
+          <p>Thank you for always standing as my shield, giving the best advice, and being the protective pillar our family is always proud of.</p>
+        </div>
+
+        <div class="wish-card gold-border-card">
+          <div class="wish-icon">💰</div>
+          <h3>Wealth & Abundance</h3>
+          <p>May prosperity knock on your doors endlessly. May success follow every venture, project, and hard work you invest in!</p>
+        </div>
+
+        <div class="wish-card gold-border-card">
+          <div class="wish-icon">👑</div>
+          <h3>Forever King</h3>
+          <p>Bhai, you rule our hearts! Stay royal, stay stylish, stay kind, and always remember I'm your number one cheerleader!</p>
+        </div>
+      </div>
+
+      <!-- Add Your Own Wish Interactive Widget -->
+      <div class="add-wish-box">
+        <h3>💌 Leave Another Sweet Wish / Note</h3>
+        <div class="wish-input-row">
+          <input type="text" id="userWishName" placeholder="Your Name (e.g. Choti / Bhai / Friend)" />
+          <input type="text" id="userWishText" placeholder="Write a heartwarming wish for Bhai..." />
+          <button class="btn-royal" id="postWishBtn">Post Wish ✨</button>
+        </div>
+        <div id="dynamicWishesList" class="dynamic-wishes-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FINAL SURPRISE & GIFT UNBOXING ==================== -->
+  <section class="section surprise-section" id="surprise">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Grand Finale</span>
+        <h2 class="section-title">The Secret Birthday Gift 🎁</h2>
+        <p class="section-desc">Tap the royal gift box to unlock your ultimate surprise message!</p>
+      </div>
+
+      <div class="gift-box-wrapper">
+        <!-- Interactive 3D Gift Box -->
+        <div class="gift-box" id="giftBox" onclick="openGiftSurprise()">
+          <div class="gift-lid" id="giftLid">
+            <div class="ribbon-bow">🎀</div>
+            <div class="lid-stripe"></div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-vertical"></div>
+            <div class="gift-ribbon-horizontal"></div>
+            <span class="gift-hint">Click To Open 🎁</span>
+          </div>
+        </div>
+
+        <!-- Revealed Secret Trophy / Message -->
+        <div class="revealed-surprise-card" id="revealedCard">
+          <div class="trophy-sparkle">🏆</div>
+          <h2 class="gold-gradient-text big-surprise-title">
+            "You Are The Best Brother In The World! ❤️"
+          </h2>
+          <div class="surprise-photo-frame">
+            <img src="images/brother.jpg" alt="Brother The Legend" class="surprise-brother-img" />
+          </div>
+          <p class="surprise-quote">
+            "God made us siblings, but destiny made us best friends for life. No matter how old we grow, you will always be my superhero!"
+          </p>
+          <div class="celebrate-more-btn-wrap">
+            <button class="btn-royal firework-blast-btn" onclick="blastUltimateFireworks()">
+              🎆 Launch Mega Fireworks Display
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="heart-pulse-icon">❤️</div>
+      <p class="footer-msg">Crafted with infinite love, respect, and prayers for the most amazing Brother in the universe.</p>
+      <p class="footer-sub">Happy Birthday Once Again, Bhai! Keep Shining Forever! ✨👑</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
